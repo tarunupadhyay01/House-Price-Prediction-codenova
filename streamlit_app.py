@@ -17,7 +17,7 @@ def add_features(df):
 
 @st.cache_resource(show_spinner="Model train ho raha hai...")
 def load_model():
-    df = add_features(pd.read_csv("housing.csv"))
+    df = add_features(pd.read_csv("https://raw.githubusercontent.com/ageron/handson-ml2/master/datasets/housing/housing.csv"))
     X = df.drop(columns="median_house_value")
     y = df["median_house_value"]
     num = [c for c in X.columns if c != "ocean_proximity"]
